@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clearframe Tube</title>
+  <link rel="icon" href="icons/fokus-32.png">
+  <link rel="stylesheet" href="popup.css">
+  <script src="settings.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="brand">
+      <img src="icons/fokus-48.png" width="36" height="36" alt="">
+      <h1>Clearframe Tube</h1>
+      <label class="sr-only" for="language" data-message="language">Sprache</label>
+      <select id="language" name="language" disabled>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="en" lang="en">English</option>
+      </select>
+    </header>
+
+    <label class="mode">
+      <span class="mode-copy">
+        <span class="mode-title" id="mode-label" data-message="mode">Fokusmodus aktiv</span>
+        <span class="mode-status" id="mode-status" role="status">Wird geladen</span>
+      </span>
+      <input type="checkbox" role="switch" name="enabled" aria-labelledby="mode-label"
+             aria-describedby="mode-status" disabled>
+    </label>
+
+    <fieldset disabled>
+      <legend data-message="navigation">Startseite &amp; Navigation</legend>
+      <div class="options">
+        <label><span data-message="hideHomeFeed">Startseiten-Feed ausblenden</span><input type="checkbox" role="switch" name="hideHomeFeed"></label>
+        <label><span data-message="hideHomeSubscriptions">Abos auf der Startseite ausblenden</span><input type="checkbox" role="switch" name="hideHomeSubscriptions"></label>
+        <label><span data-message="hideShorts">Shorts ausblenden</span><input type="checkbox" role="switch" name="hideShorts"></label>
+      </div>
+    </fieldset>
+
+    <fieldset disabled>
+      <legend data-message="watchPage">Videoseite</legend>
+      <div class="options">
+        <label><span data-message="hideRelatedVideos">Ähnliche Videos ausblenden</span><input type="checkbox" role="switch" name="hideRelatedVideos"></label>
+        <label><span data-message="hideEndRecommendations">Empfehlungen nach Videoende ausblenden</span><input type="checkbox" role="switch" name="hideEndRecommendations"></label>
+        <label><span data-message="disableAutoplay">Autoplay für Folgeempfehlungen ausschalten</span><input type="checkbox" role="switch" name="disableAutoplay"></label>
+        <label><span data-message="hideComments">Kommentare ausblenden</span><input type="checkbox" role="switch" name="hideComments"></label>
+        <label><span data-message="disablePlaylists">Playlists deaktivieren</span><input type="checkbox" role="switch" name="disablePlaylists"></label>
+      </div>
+    </fieldset>
+
+    <p class="error" role="alert" data-message="storageError" hidden>Die Einstellungen konnten nicht gespeichert oder gelesen werden.</p>
+  </main>
+</body>
+</html>

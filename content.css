@@ -1,0 +1,172 @@
+/* Startseite: Der Masthead und die Hauptnavigation liegen außerhalb dieser Module. */
+html[data-clearframe-tube-route="home"][data-clearframe-tube~="home-feed"] :is(
+  #home-page-skeleton,
+  #home-container-skeleton,
+  :is(ytd-browse[page-subtype="home"], ytd-browse:not([page-subtype], [hidden])) :is(
+    ytd-rich-grid-renderer,
+    ytd-two-column-browse-results-renderer,
+    #rich-grid-skeleton,
+    #feed-skeleton,
+    #home-page-skeleton
+  )
+) {
+  display: none !important;
+}
+
+/* Abos in der normalen und kompakten Seitennavigation der Startseite. */
+html[data-clearframe-tube-route="home"][data-clearframe-tube~="home-subscriptions"] :is(
+  ytd-guide-entry-renderer,
+  ytd-mini-guide-entry-renderer
+):has(a:is(
+  [href="/feed/subscriptions"], [href^="/feed/subscriptions?"],
+  [href="https://www.youtube.com/feed/subscriptions"],
+  [href^="https://www.youtube.com/feed/subscriptions?"]
+)),
+html[data-clearframe-tube-route="home"][data-clearframe-tube~="home-subscriptions"] :is(
+  ytd-guide-section-renderer,
+  ytd-guide-collapsible-section-entry-renderer
+):has(> :is(#header, #guide-section-title) a:is(
+  [href="/feed/subscriptions"], [href^="/feed/subscriptions?"],
+  [href="https://www.youtube.com/feed/subscriptions"],
+  [href^="https://www.youtube.com/feed/subscriptions?"]
+)) {
+  display: none !important;
+}
+
+/* Empfehlungen: Dieselben Komponenten können in beiden Spalten stehen. */
+html[data-clearframe-tube-route="watch"][data-clearframe-tube~="related"] ytd-watch-flexy :is(
+  #related,
+  #watch-related,
+  ytd-watch-next-secondary-results-renderer
+):not(:has(ytd-playlist-panel-renderer, ytd-live-chat-frame, #movie_player, #chat:not(:empty), #playlist:not(:empty))),
+html[data-clearframe-tube-route="watch"][data-clearframe-tube~="related"] ytd-watch-flexy
+  :is(#related, #watch-related, ytd-watch-next-secondary-results-renderer) :is(
+    ytd-compact-video-renderer,
+    ytd-compact-playlist-renderer,
+    ytd-compact-radio-renderer,
+    ytd-video-renderer,
+    yt-lockup-view-model,
+    ytd-reel-shelf-renderer,
+    ytd-item-section-header-renderer,
+    yt-related-chip-cloud-renderer,
+    ytd-continuation-item-renderer
+  ):not(:is(ytd-playlist-panel-renderer *, ytd-live-chat-frame *, #chat *, #playlist *)) {
+  display: none !important;
+}
+
+/* Entfernt die Seitenspalte, wenn ausschließlich Empfehlungen Platz belegen. */
+html[data-clearframe-tube-route="watch"][data-clearframe-tube~="related"] ytd-watch-flexy #secondary:has(
+  > :is(#related, #watch-related, ytd-watch-next-secondary-results-renderer),
+  > #secondary-inner > :is(#related, #watch-related, ytd-watch-next-secondary-results-renderer)
+):not(:has(
+  ytd-playlist-panel-renderer, ytd-live-chat-frame, #chat:not(:empty), #playlist:not(:empty), #movie_player,
+  > :not(:is(#secondary-inner, #related, #watch-related, ytd-watch-next-secondary-results-renderer,
+    #chat:empty, #chat-container:empty, #playlist:empty, [hidden], script, style, template)),
+  > #secondary-inner > :not(:is(#related, #watch-related, ytd-watch-next-secondary-results-renderer,
+    #chat:empty, #chat-container:empty, #playlist:empty, [hidden], script, style, template))
+)) {
+  display: none !important;
+}
+
+/* Videoende: Der Videowall-Inhalt ist vom Kanal-Endscreen getrennt. */
+html[data-clearframe-tube-route="watch"][data-clearframe-tube~="end-recommendations"] #movie_player :is(
+  .ytp-endscreen-content:not(:has(.ytp-replay-button, .ytp-play-button)),
+  .ytp-videowall-still
+) {
+  display: none !important;
+}
+
+/* Shorts: Navigation und Kanal-Tabs anhand ihres Ziels. */
+html[data-clearframe-tube~="shorts"] :is(
+  ytd-guide-entry-renderer,
+  ytd-mini-guide-entry-renderer,
+  ytd-c4-tabbed-header-renderer tp-yt-paper-tab,
+  ytd-browse yt-tab-shape
+):has(:is(a, [role="tab"]):is(
+  [href="/shorts"], [href^="/shorts/"], [href^="/shorts?"],
+  [href="https://www.youtube.com/shorts"], [href^="https://www.youtube.com/shorts/"],
+  [href^="https://www.youtube.com/shorts?"]
+)),
+html[data-clearframe-tube-route="channel"][data-clearframe-tube~="shorts"] ytd-browse yt-tab-shape:is(
+  [tab-identifier="shorts"], [tab-title="Shorts"]
+),
+html[data-clearframe-tube-route="channel"][data-clearframe-tube~="shorts"] :is(
+  ytd-browse yt-tab-shape,
+  ytd-browse [role="tab"],
+  ytd-c4-tabbed-header-renderer tp-yt-paper-tab
+):is(
+  [href$="/shorts"], [href$="/shorts/"], [href*="/shorts?"],
+  :has(a:is([href$="/shorts"], [href$="/shorts/"], [href*="/shorts?"]))
+):is(
+  [href^="/@"], [href^="/channel/"], [href^="/c/"], [href^="/user/"],
+  [href^="https://www.youtube.com/@"], [href^="https://www.youtube.com/channel/"],
+  [href^="https://www.youtube.com/c/"], [href^="https://www.youtube.com/user/"],
+  :has(a:is(
+    [href^="/@"], [href^="/channel/"], [href^="/c/"], [href^="/user/"],
+    [href^="https://www.youtube.com/@"], [href^="https://www.youtube.com/channel/"],
+    [href^="https://www.youtube.com/c/"], [href^="https://www.youtube.com/user/"]
+  ))
+) {
+  display: none !important;
+}
+
+/* Shorts: Eigene Regale und Karten sowie eindeutige Treffer in gemischten Listen. */
+html[data-clearframe-tube~="shorts"] :is(
+  ytd-browse, ytd-search,
+  ytd-watch-flexy :is(#related, #watch-related, ytd-watch-next-secondary-results-renderer)
+) :is(
+  ytd-reel-shelf-renderer,
+  ytd-reel-item-renderer,
+  ytd-rich-shelf-renderer[is-shorts],
+  yt-shorts-lockup-view-model,
+  yt-shorts-lockup-view-model-v2,
+  ytm-shorts-lockup-view-model,
+  ytm-shorts-lockup-view-model-v2,
+  :is(
+    ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer,
+    ytd-compact-video-renderer, yt-lockup-view-model
+  ):has(
+    a:is([href^="/shorts/"], [href^="https://www.youtube.com/shorts/"]),
+    ytd-reel-item-renderer, yt-shorts-lockup-view-model, yt-shorts-lockup-view-model-v2,
+    ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2
+  ):not(:has(a:is([href^="/watch?"], [href^="https://www.youtube.com/watch?"])))
+):not(:is(ytd-playlist-panel-renderer *, ytd-live-chat-frame *, #chat *, #playlist *)) {
+  display: none !important;
+}
+
+/* Kommentare: Vollansicht und eigene Vorschaukomponenten. */
+html[data-clearframe-tube-route="watch"][data-clearframe-tube~="comments"] ytd-watch-flexy :is(
+  ytd-comments,
+  #comments,
+  ytd-comment-section-renderer,
+  ytd-comments-entry-point-header-renderer,
+  ytd-comments-entry-point-teaser-renderer,
+  ytd-comments-entry-point-renderer,
+  ytd-comment-teaser-renderer,
+  #comment-teaser,
+  #comment-teaser-container
+) {
+  display: none !important;
+}
+
+/* Playlists: Karten in Suche und Empfehlungen sowie die Warteschlange auf /watch. */
+html[data-clearframe-tube~="playlists"] :is(
+  ytd-search,
+  ytd-watch-flexy :is(#related, #watch-related, ytd-watch-next-secondary-results-renderer)
+) :is(
+  ytd-playlist-renderer,
+  ytd-compact-playlist-renderer,
+  ytd-radio-renderer,
+  ytd-compact-radio-renderer,
+  ytd-compact-mix-renderer,
+  yt-lockup-view-model:has(
+    a:is([href^="/playlist?"], [href^="https://www.youtube.com/playlist?"]),
+    yt-collection-thumbnail-view-model
+  )
+):not(:is(ytd-playlist-panel-renderer *, ytd-live-chat-frame *, #chat *, #playlist *)),
+html[data-clearframe-tube-route="watch"][data-clearframe-tube~="playlists"] ytd-watch-flexy :is(
+  ytd-playlist-panel-renderer,
+  #playlist:has(ytd-playlist-panel-renderer):not(:has(ytd-live-chat-frame, #chat))
+) {
+  display: none !important;
+}

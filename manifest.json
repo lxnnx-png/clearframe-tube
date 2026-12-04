@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Clearframe Tube",
+  "description": "__MSG_extensionDescription__",
+  "default_locale": "en",
+  "version": "1.1.0",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/fokus-16.png",
+    "32": "icons/fokus-32.png",
+    "48": "icons/fokus-48.png",
+    "128": "icons/fokus-128.png"
+  },
+  "action": {
+    "default_title": "Clearframe Tube",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/fokus-16.png",
+      "32": "icons/fokus-32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "all_frames": false,
+      "run_at": "document_start",
+      "css": ["content.css"],
+      "js": ["settings.js", "content.js"]
+    }
+  ]
+}
